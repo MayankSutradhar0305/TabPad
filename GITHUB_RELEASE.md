@@ -31,8 +31,9 @@ Low-latency Android MIDI drum pad, isomorphic scale keyboard, 8-track mixer, and
 
 ## Installation
 
-1. Download **`TabPad-v1.0.0-Android.apk`** and install it on your Android 10+ device.
-2. Connect via USB-C MIDI, Wi-Fi (`rtpMIDI` on Windows / Network MIDI on macOS), or Bluetooth LE MIDI following [docs/SETUP_GUIDE.md](https://github.com/MayankSutradhar0305/TabPad/blob/main/docs/SETUP_GUIDE.md).
+1. **Android:** Tap and install **`TabPad-v1.0.0-Android.apk`** on Android 10+.
+2. **Windows (1-Click Setup & Live Pad Tester):** Double-click **`TabPad-v1.0.0-Windows-x64-Setup.exe`** (or run portable **`TabPad-v1.0.0-Windows-x64.exe`**) to verify your USB MIDI port, test pad hits live, copy your PC IP, and open Firewall / `rtpMIDI`.
+3. Follow [README.md](https://github.com/MayankSutradhar0305/TabPad/blob/main/README.md) or [docs/SETUP_GUIDE.md](https://github.com/MayankSutradhar0305/TabPad/blob/main/docs/SETUP_GUIDE.md) to enable Android MIDI inside your DAW.
 
 ## System Requirements
 
@@ -48,6 +49,8 @@ Low-latency Android MIDI drum pad, isomorphic scale keyboard, 8-track mixer, and
 ## Downloads
 
 - `TabPad-v1.0.0-Android.apk` — Signed universal Android APK (`com.tabpad.midi`, `versionCode 5`)
+- `TabPad-v1.0.0-Windows-x64-Setup.exe` — **1-Click Windows Setup & Live Pad Tester Installer**
+- `TabPad-v1.0.0-Windows-x64.exe` — Portable standalone Windows Setup Helper (no install needed)
 - `TabPad-v1.0.0-Source.zip` — Clean repository source archive
 - `SHA256SUMS.txt` — SHA-256 checksums for all release files
 

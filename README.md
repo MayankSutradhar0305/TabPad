@@ -1,28 +1,64 @@
 # TabPad
 
-![Version](https://img.shields.io/badge/version-v1.0.0-FFB020)
-![Platform](https://img.shields.io/badge/platform-Android%2010%2B-1E293B)
-![License](https://img.shields.io/badge/license-MIT-22C55E)
+[![Download Android App](https://img.shields.io/badge/Download%20Android-TabPad%20APK-FFB020?style=for-the-badge&logo=android)](https://github.com/MayankSutradhar0305/TabPad/releases/latest/download/TabPad-v1.0.0-Android.apk)
+[![Download Windows Setup Tool](https://img.shields.io/badge/Download%20Windows-1--Click%20Setup%20Tool-0078D6?style=for-the-badge&logo=windows)](https://github.com/MayankSutradhar0305/TabPad/releases/latest/download/TabPad-v1.0.0-Windows-x64-Setup.exe)
 
 ![TabPad Banner](assets/banners/banner.png)
 
-**Low-latency Android MIDI performance pad, isomorphic keyboard, 8-track mixer, and XY controller for DAWs.**
+**Turn your Android tablet or phone into a 4x4 drum pad, keyboard, 8-track mixer, and XY controller for your Windows music software (DAW).**
 
-TabPad turns any Android 10+ tablet or phone into an expressive MIDI hardware surface over USB-C (`AMidi`), Wi-Fi (`RTP-MIDI`), or Bluetooth LE MIDI. *TabPad generates no internal audio — it controls synthesizers, drum samplers, and DAWs on your computer.*
-
----
-
-## Feature Highlights
-
-- **4x4 Performance Pads (`PADS`):** 4 banks (`A–D`), Momentary/Latch trigger modes, 6 velocity curves (`FIXED`, `FULL 127`, `POSITION`, `SIZE`, `S PEN`, `16 LEVELS`), and Note Repeat (`1/4`–`1/32` + Triplets + `24 PPQN` clock sync).
-- **8x5 Isomorphic Keys (`KEYS`):** 7 scales (`Major`, `Minor`, `Dorian`, `Harmonic Minor`, `Pentatonic`, `Blues`, `Chromatic`), Triad/7th chord modes, Hold, and Pitch/Mod ribbons.
-- **8-Track Mixer (`MIX`):** Multi-touch faders (`CC 20–27`, optional 14-bit `MSB/LSB`), Mute/Solo/Arm flags (Ch 2/3/4), DAW transport (`CC 102–106`), and action triggers (`CC 107–110`).
-- **Full-Screen `XY` Surface:** Customizable X/Y CCs (`CC 74` / `CC 71` default) with Hold or Spring-to-Center release behavior.
-- **Native C++17 `AMidi` Engine:** Lock-free ring buffer (`SpscRingBuffer`), `QUEUED`/`DIRECT` paths, bidirectional LED feedback, and preset/layout JSON export.
+> **Important:** TabPad is a controller — it does not make sound by itself. Open a drum kit or synth inside your DAW (REAPER, Ableton Live, FL Studio, etc.) to hear audio.
 
 ---
 
-## Screenshots
+## Download (1-Click)
+
+Pick your device below — downloads start right away:
+
+| Device | What to Download | How to Use |
+| :--- | :--- | :--- |
+| **Android** *(10 or newer)* | [**Download TabPad Android App (.apk)**](https://github.com/MayankSutradhar0305/TabPad/releases/latest/download/TabPad-v1.0.0-Android.apk) | Tap to install on your tablet or phone |
+| **Windows 10 / 11** *(Recommended)* | [**Download TabPad Windows Setup Tool (Setup.exe)**](https://github.com/MayankSutradhar0305/TabPad/releases/latest/download/TabPad-v1.0.0-Windows-x64-Setup.exe) | Double-click once — installs Desktop setup & live pad tester |
+| **Windows** *(No Install / Portable)* | [**Download Portable Windows Setup Helper (.exe)**](https://github.com/MayankSutradhar0305/TabPad/releases/latest/download/TabPad-v1.0.0-Windows-x64.exe) | Double-click to test MIDI ports & set up Wi-Fi right away |
+
+👉 See all files and checksums on [**Releases**](https://github.com/MayankSutradhar0305/TabPad/releases).
+
+---
+
+## Easy Setup (Windows + Android)
+
+### Step 1 — Install on Android (1 Minute)
+1. On your Android 10+ tablet or phone, tap **Download TabPad Android App (.apk)** above.
+2. Open the downloaded file and tap **Install**.
+   *(If prompted, tap **Settings → Allow from this source** once.)*
+
+### Step 2 — Setup on Windows (1 Click)
+1. Click **Download TabPad Windows Setup Tool (Setup.exe)** above.
+2. Double-click the downloaded file and click **Install → Finish**.
+   *(If a blue "Windows protected your PC" box appears, click **More info → Run anyway**.)*
+3. **TabPad Setup Helper** opens automatically and checks your Windows MIDI connection.
+
+---
+
+## Step 3 — Connect & Play (2 Minutes)
+
+### Option A — USB Cable (Fastest & Easiest)
+1. Plug a **USB-C data cable** between your Android device and Windows PC.
+2. On Android, swipe down from the top of the screen, tap the **USB** notification, and pick **MIDI**.
+3. Open **TabPad** on Android.
+4. *(Optional test)* In **TabPad Setup Helper** on Windows, click **Start Live Pad Test** and tap a pad — you will see your pad hits live!
+5. Open your DAW (e.g., **REAPER > Preferences > Audio > MIDI Devices**), enable your Android MIDI input, load a drum plugin on an armed track, and play.
+
+### Option B — Wireless Wi-Fi
+1. Make sure both devices are on the **same Wi-Fi**.
+2. In **TabPad Setup Helper** on Windows:
+   - Click **Download Free rtpMIDI** *(if not already installed)*, install Tobias Erichsen's free **rtpMIDI**, and start a session.
+   - Click **Allow Wi-Fi MIDI in Firewall** and **Copy PC IP**.
+3. On Android inside TabPad, go to **SETTINGS > Wi-Fi RTP-MIDI**, paste your PC IP + port `5004`, and tap **Connect**.
+
+---
+
+## Screenshots (Captured on Android Tablet)
 
 | 4x4 Drum Pads (`PADS`) | Isomorphic Scale Keys (`KEYS`) |
 | :---: | :---: |
@@ -34,63 +70,22 @@ TabPad turns any Android 10+ tablet or phone into an expressive MIDI hardware su
 
 ---
 
-## Supported Platforms
+## Quick Help
 
-| Component | Requirement |
-| :--- | :--- |
-| **Android Device** | Android 10 or newer (`minSdk 29`, `targetSdk 34`) |
-| **CPU Architectures** | Universal (`arm64-v8a`, `armeabi-v7a`, `x86_64`) |
-| **Computer / DAW** | Windows, macOS, or Linux with any MIDI-capable DAW (tested design target: REAPER) |
+- **No sound when tapping pads?** Load an instrument/drum plugin on an armed track in your DAW, and make sure Android **USB mode is set to MIDI** (not "File transfer").
+- **Stuck note playing forever?** Tap the red **PANIC** button in TabPad's bottom-left corner.
+- **DAW cannot open USB MIDI port?** Close **TabPad Live Test** or any other MIDI app first — Windows lets only one program use a USB MIDI port at a time.
 
 ---
 
-## Download & Installation
+<details>
+<summary><strong>More Documentation &amp; Developer Links</strong></summary>
 
-Download the release files from [**GitHub Releases**](https://github.com/MayankSutradhar0305/TabPad/releases):
-- `TabPad-v1.0.0-Android.apk` — Universal signed Android APK (`com.tabpad.midi`)
-- `TabPad-v1.0.0-Source.zip` — Source code archive
-- `SHA256SUMS.txt` — File verification checksums
+- Detailed Setup Guide (REAPER / BLE / rtpMIDI): **[docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)**
+- Complete MIDI Notes & CC Table: **[docs/MIDI_REFERENCE.md](docs/MIDI_REFERENCE.md)**
+- Latency Architecture: **[docs/LATENCY.md](docs/LATENCY.md)** | Troubleshooting: **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**
+- Build from Source: **[docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md)**
+- Release QA Checklist: **[RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)**
+- Changelog: **[CHANGELOG.md](CHANGELOG.md)** | Security: **[SECURITY.md](SECURITY.md)** | License: **[LICENSE](LICENSE)** (MIT)
 
----
-
-## Quick Start
-
-1. Install **`TabPad-v1.0.0-Android.apk`** on your Android 10+ device.
-2. Plug a **USB-C data cable** into your computer, pull down the Android notification shade, tap the **USB** entry, and select **MIDI**.
-3. Open your DAW (e.g., **REAPER > Preferences > Audio > MIDI Devices**), enable input from your Android MIDI device, arm a track with a drum kit or synth, and play.
-
-👉 Full USB, `rtpMIDI`, BLE, and REAPER setup: **[docs/SETUP_GUIDE.md](docs/SETUP_GUIDE.md)**
-👉 Complete MIDI notes, CCs & channels table: **[docs/MIDI_REFERENCE.md](docs/MIDI_REFERENCE.md)**
-
----
-
-## Compatibility & External Requirements
-
-- **Wi-Fi RTP-MIDI on Windows:** Requires external **rtpMIDI** software (by Tobias Erichsen) running on your PC. macOS has built-in Network MIDI in **Audio MIDI Setup**.
-- **Windows USB MIDI exclusivity:** Windows allows only one application to open a USB MIDI port at a time.
-
----
-
-## Troubleshooting
-
-- **No audio:** TabPad sends MIDI only — make sure an instrument plugin is loaded on an armed track.
-- **Stuck note:** Tap **PANIC** in the top bar (`CC 120` + `CC 123` on channels `1–16`).
-
-👉 Full troubleshooting guide: **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**
-
----
-
-## Build from Source
-
-See **[docs/BUILD_GUIDE.md](docs/BUILD_GUIDE.md)** for JDK 17, Android SDK 34, NDK `26.1.10909125`, CMake `3.22.1`, test, and release signing instructions.
-
----
-
-## Release Checklist & Project Policies
-
-- Release QA checklist: **[RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)**
-- Version history: **[CHANGELOG.md](CHANGELOG.md)**
-- Latency architecture notes: **[docs/LATENCY.md](docs/LATENCY.md)**
-- Contributing: **[CONTRIBUTING.md](CONTRIBUTING.md)**
-- Security reporting: **[SECURITY.md](SECURITY.md)**
-- License: **[LICENSE](LICENSE)** — MIT License
+</details>

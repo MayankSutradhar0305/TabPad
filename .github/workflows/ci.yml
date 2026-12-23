@@ -27,3 +27,36 @@ jobs:
         run: chmod +x gradlew
       - name: Run Unit Tests, Lint, and Build Debug APK
         run: ./gradlew :core:test :midi:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug --no-daemon
+
+  windows-assistant:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build tools and Inno Setup
+        shell: pwsh
+        run: |
+          pip install pillow pyinstaller
+          choco install innosetup -y --no-progress | Out-Null
+      - name: Test, Package, and Verify Windows Setup Installer
+        shell: pwsh
+        run: |
+          python -m unittest windows/test_windows_assistant.py -v
+          python windows/generate_icon.py
+          python -m PyInstaller --noconfirm --clean --onefile --noconsole `
+            --name TabPad-CI-Windows-x64 `
+            --icon windows/tabpad.ico `
+            --add-data "windows/tabpad.ico;." `
+            windows/tabpad_assistant.py
+          $smk = Start-Process -FilePath "dist\TabPad-CI-Windows-x64.exe" -ArgumentList "--smoke-test" -Wait -PassThru
+          if ($smk.ExitCode -ne 0) { throw "Portable EXE smoke test failed." }
+          $iscc = @("C:\Program Files (x86)\Inno Setup 6\ISCC.exe", "C:\Program Files\Inno Setup 6\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { throw "ISCC.exe not found." }
+          New-Item -ItemType Directory -Force dist_release | Out-Null
+          & $iscc "/DAppVersion=1.0.0" "/DRepoRoot=$(Get-Location)" "/DExePath=$(Get-Location)\dist\TabPad-CI-Windows-x64.exe" "/DOutputDir=$(Get-Location)\dist_release" "/DOutputBase=TabPad-CI-Windows-x64-Setup" packaging\windows\TabPad.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed." }
+          $instDir = Join-Path $env:RUNNER_TEMP "tp_inst"
+          $sp = Start-Process -FilePath "dist_release\TabPad-CI-Windows-x64-Setup.exe" -ArgumentList "/VERYSILENT", "/DIR=$instDir", "/SUPPRESSMSGBOXES", "/NORESTART", '/TASKS=""' -Wait -PassThru
+          if ($sp.ExitCode -ne 0 -or -not (Test-Path "$instDir\TabPad-Setup-Helper.exe")) { throw "Silent installer check failed." }

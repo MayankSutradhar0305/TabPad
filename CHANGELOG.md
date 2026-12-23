@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic
 - Full-screen `XY` performance pad (`CC 74` / `CC 71`) with Hold and Spring-to-Center modes.
 - C++17 native `AMidi` lock-free sender (`:midi`) with `QUEUED`/`DIRECT` modes, USB-C MIDI, Wi-Fi RTP-MIDI, and Bluetooth LE MIDI transports.
 - Preset & layout JSON export/import, 40-tap contact size calibration, left-handed mirrored layout, 4 themes, MIDI Monitor, and Latency tool.
+- Windows Setup & Live MIDI Connection Assistant (`TabPad-v1.0.0-Windows-x64.exe`) and 1-click Windows Setup Installer (`TabPad-v1.0.0-Windows-x64-Setup.exe`) with WinMM MIDI port verification, PC IP/rtpMIDI launch, and Windows Firewall rule helper.
 
 ### Changed
 - Expanded native ABI targets from `arm64-v8a` only to `arm64-v8a`, `armeabi-v7a`, and `x86_64`.

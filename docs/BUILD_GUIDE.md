@@ -49,3 +49,29 @@ Verify signature:
 ```powershell
 & "$env:LOCALAPPDATA\Android\Sdk\build-tools\34.0.0\apksigner.bat" verify --print-certs app\build\outputs\apk\release\app-release.apk
 ```
+
+---
+
+## Windows Setup Helper & 1-Click Installer (`windows/`, `packaging/windows/`)
+
+### Requirements
+- **OS:** Windows 10 or Windows 11 (64-bit)
+- **Python:** Python 3.12+ (`pip install pillow pyinstaller`)
+- **Inno Setup 6:** `ISCC.exe`
+
+### Test, Package, and Build Setup Installer
+```powershell
+python -m unittest windows/test_windows_assistant.py -v
+python windows/generate_icon.py
+python -m PyInstaller --noconfirm --clean --onefile --noconsole `
+  --name TabPad-v1.0.0-Windows-x64 `
+  --icon windows/tabpad.ico `
+  --add-data "windows/tabpad.ico;." `
+  windows/tabpad_assistant.py
+ISCC.exe "/DAppVersion=1.0.0" "/DRepoRoot=$(Get-Location)" `
+  "/DExePath=$(Get-Location)\dist\TabPad-v1.0.0-Windows-x64.exe" `
+  "/DOutputDir=$(Get-Location)\dist_release" `
+  "/DOutputBase=TabPad-v1.0.0-Windows-x64-Setup" `
+  packaging\windows\TabPad.iss
+```
+Outputs: `dist/TabPad-v1.0.0-Windows-x64.exe` and `dist_release/TabPad-v1.0.0-Windows-x64-Setup.exe`
